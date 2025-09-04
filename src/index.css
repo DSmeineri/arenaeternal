@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 224 71% 4%; /* Deep, dark blue */
+    --foreground: 0 0% 98%; /* Almost white */
+    --card: 222 84% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 262.1 83.3% 57.8%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 262.1 83.3% 57.8%;
+    --heading-foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-heading-foreground font-bold;
+  }
+
+  .gradient-text {
+     @apply text-heading-foreground;
+  }
+}
+
+@layer components {
+  .main-background {
+    @apply bg-cover bg-center bg-fixed;
+    background-image: url('https://horizons-cdn.hostinger.com/78d93af2-ca12-4f30-9c1b-7e7042b1b100/43d3660360f6ec4826184b097ec030a9.png');
+  }
+
+  .profile-background {
+    @apply bg-cover bg-center bg-fixed;
+    background-image: url('https://storage.googleapis.com/hostinger-horizons-assets-prod/78d93af2-ca12-4f30-9c1b-7e7042b1b100/241cf307a4bf45c633677bbce4d42dfe.png');
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-xl bg-card/60 border;
+  }
+
+  .tournament-card {
+    @apply glass-effect rounded-2xl p-0 overflow-hidden hover:bg-accent transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+  }
+  
+  .profile-card {
+    @apply glass-effect rounded-3xl p-8 hover:bg-accent transition-all duration-500 hover:scale-102 hover:shadow-2xl;
+  }
+  
+  .team-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary/10 border border-primary/20 text-primary;
+  }
+}
